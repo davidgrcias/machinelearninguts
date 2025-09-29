@@ -1,0 +1,68 @@
+{
+  "enabled": true,
+  "n_splits": 5,
+  "category": {
+    "per_fold": [
+      0.9285714285714286,
+      0.8571428571428571,
+      0.9285714285714286,
+      1.0,
+      0.9230769230769231
+    ],
+    "mean": 0.9274725274725275,
+    "std": 0.045228825554410296
+  },
+  "tags": {
+    "per_fold": [
+      0.0625,
+      0.07810650887573964,
+      0.05357142857142857,
+      0.05714285714285714,
+      0.05555555555555555
+    ],
+    "mean": 0.06137527002911618,
+    "std": 0.008875603728653423
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_size": 54,
+      "val_size": 14,
+      "category_accuracy": 0.9285714285714286,
+      "tag_macro_f1": 0.0625,
+      "tag_classes": 16
+    },
+    {
+      "fold": 2,
+      "train_size": 54,
+      "val_size": 14,
+      "category_accuracy": 0.8571428571428571,
+      "tag_macro_f1": 0.07810650887573964,
+      "tag_classes": 13
+    },
+    {
+      "fold": 3,
+      "train_size": 54,
+      "val_size": 14,
+      "category_accuracy": 0.9285714285714286,
+      "tag_macro_f1": 0.05357142857142857,
+      "tag_classes": 14
+    },
+    {
+      "fold": 4,
+      "train_size": 55,
+      "val_size": 13,
+      "category_accuracy": 1.0,
+      "tag_macro_f1": 0.05714285714285714,
+      "tag_classes": 15
+    },
+    {
+      "fold": 5,
+      "train_size": 55,
+      "val_size": 13,
+      "category_accuracy": 0.9230769230769231,
+      "tag_macro_f1": 0.05555555555555555,
+      "tag_classes": 16
+    }
+  ]
+}

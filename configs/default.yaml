@@ -1,0 +1,87 @@
+project_name: animal_nlp
+random_seed: 42
+
+paths:
+  data_csv: data/sample_dataset.csv
+  models_dir: models
+  category_model: models/category_model.joblib
+  tag_model: models/tag_model.joblib
+  tag_binarizer: models/tag_mlb.joblib
+  vectorizer_category: models/vectorizer_category.joblib
+  vectorizer_tags: models/vectorizer_tags.joblib
+  metrics_dir: models/metrics
+
+training:
+  test_size: 0.1
+  stratify: true
+  category_model:
+    type: logistic_regression
+    params:
+      C: 2.0
+      max_iter: 1000
+  tag_model:
+    type: one_vs_rest_logreg
+    params:
+      C: 2.0
+      max_iter: 1000
+  tag_min_freq: 2
+
+text:
+  normalize:
+    lower: true
+    strip: true
+  vectorizer:
+    type: tfidf
+    params:
+      ngram_range: [1,2]
+      min_df: 1
+      max_df: 0.95
+      max_features: 5000
+
+prediction:
+  top_k_tags: 5
+  probability: true
+  # strategy: one of [top_k, min_score_then_top_k]
+  strategy: top_k
+  # minimum score (logit or prob) to include a tag when using min_score_then_top_k
+  min_score: 0.0
+
+tag_processing:
+  normalize_case: true
+  mapping:
+    kitten: kucing
+    puppy: anjing
+    corgi: anjing
+    emergency: rescue
+    relawan: rescue
+    found: hilang
+    vaksin: kesehatan
+    steril: kesehatan
+    nutrisi: kesehatan
+    klinik: kesehatan
+    recovery: rescue
+    penyu: kura-kura
+    bintaro: lokasi
+    cibubur: lokasi
+    depok: lokasi
+    bandung: lokasi
+    cimahi: lokasi
+    jatinangor: lokasi
+    cimanggis: lokasi
+    kota: lokasi
+    kampus: lokasi
+  butuhrumah: adopsi
+  butuhpemilik: adopsi
+  dewasa: adopsi
+  donasi: rescue
+  perawatan: kesehatan
+  reptil: iguana
+  video: lucu
+
+validation:
+  enabled: true
+  n_splits: 5
+
+service:
+  host: 0.0.0.0
+  port: 8000

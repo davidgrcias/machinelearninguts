@@ -1,0 +1,55 @@
+{
+  "n_train": 61,
+  "n_test": 7,
+  "classes_category": [
+    "Adopsi",
+    "Edukasi",
+    "Hiburan",
+    "Hilang/Found",
+    "Rescue"
+  ],
+  "n_tags": 16,
+  "tag_min_freq": 2,
+  "tags_after_filter": [
+    "adopsi",
+    "anjing",
+    "burung",
+    "hilang",
+    "identitas",
+    "iguana",
+    "kelinci",
+    "kesehatan",
+    "kucing",
+    "kura-kura",
+    "lingkungan",
+    "lucu",
+    "meme",
+    "rescue",
+    "tips",
+    "transport"
+  ],
+  "tag_positive_train": 142,
+  "tag_positive_test": 19,
+  "tags_dropped_min_freq": [
+    "butuhpemilik",
+    "butuhrumah",
+    "dewasa",
+    "donasi",
+    "perawatan",
+    "reptil",
+    "video"
+  ],
+  "tag_mapping_applied": true,
+  "validation": {
+    "enabled": true,
+    "n_splits": 5,
+    "category": {
+      "mean": 0.9274725274725275,
+      "std": 0.045228825554410296
+    },
+    "tags": {
+      "mean": 0.06137527002911618,
+      "std": 0.008875603728653423
+    }
+  }
+}
